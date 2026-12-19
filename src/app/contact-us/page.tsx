@@ -4,6 +4,7 @@ import ContactSection from "@/components/contact/ContactSection";
 import PageHero from "@/components/ui/PageHero";
 import { contact, whatsappLink } from "@/data/contact";
 import { images } from "@/data/images";
+import ContactSection2 from "@/components/contact/ContactSection2";
 
 export const metadata: Metadata = {
   title: "Contact Building Cleaning Company in Dubai",
@@ -52,7 +53,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <ContactSection
+      <ContactSection2
         eyebrow="Enquiry form"
         heading={<>Request a Free <em>Quotation.</em></>}
         text="Complete the enquiry form below and our team will contact you to discuss your requirements."

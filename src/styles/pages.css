@@ -97,8 +97,10 @@ section[id]{scroll-margin-top:90px}
 .consent{display:flex;gap:12px;align-items:flex-start;margin-top:22px;color:var(--muted);font-size:14px;cursor:pointer}
 .consent input{flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--orange)}
 
+
 /* floating call and whatsapp */
-.float-actions{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;gap:10px}
+.float-actions{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;gap:10px;transition:opacity .25s,transform .25s}
+.float-actions.is-hidden{opacity:0;pointer-events:none;transform:translateY(8px)}
 .float-btn{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .2s}
 .float-btn:hover{transform:translateY(-2px)}
 .float-btn svg{width:26px;height:26px}
