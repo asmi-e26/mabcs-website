@@ -1,0 +1,20 @@
+/*
+  Tailwind v4 is loaded WITHOUT its preflight reset so the approved prototype
+  design renders exactly as before. Utilities are available for all new work.
+  The prototype stylesheet lives in /src/styles, split by section.
+*/
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "../styles/base.css" layer(base);
+@import "../styles/ui.css" layer(components);
+@import "../styles/header.css" layer(components);
+@import "../styles/hero.css" layer(components);
+@import "../styles/ticker.css" layer(components);
+@import "../styles/about.css" layer(components);
+@import "../styles/services.css" layer(components);
+@import "../styles/process.css" layer(components);
+@import "../styles/contact.css" layer(components);
+@import "../styles/footer.css" layer(components);
+@import "../styles/motion.css" layer(components);

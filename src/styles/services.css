@@ -1,0 +1,32 @@
+.services{background:var(--charcoal);border-radius:40px 40px 0 0}
+.svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
+.svc-head h2{font-size:clamp(42px,6vw,84px);margin-top:18px}
+.svc-head p{color:var(--muted);max-width:38ch}
+.bento{display:grid;gap:16px}
+.card{position:relative;overflow:hidden;border-radius:24px;min-height:380px;isolation:isolate;background:var(--ink);display:flex}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(26,27,29,0) 25%,rgba(26,27,29,.55) 55%,rgba(26,27,29,.96) 100%);transition:background .4s}
+.card:hover img,.card:focus-within img{transform:scale(1.06)}
+.card-top{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center}
+.num{font-family:"Barlow Condensed";font-weight:700;font-size:14px;letter-spacing:.14em;background:rgba(26,27,29,.7);backdrop-filter:blur(6px);padding:7px 12px;border-radius:999px}
+.card-go{width:46px;height:46px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;transition:background .25s,transform .35s}
+.card-go svg{width:20px;height:20px;transform:rotate(-45deg);transition:transform .35s}
+.card:hover .card-go{background:var(--orange)}
+.card:hover .card-go svg{transform:rotate(0)}
+.card-body{margin-top:auto;padding:26px;width:100%}
+.card h3{font-size:clamp(30px,3vw,42px)}
+.card p{color:var(--muted);margin-top:10px;max-width:46ch;font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:13px;font-weight:600;letter-spacing:.03em;padding:6px 12px;border:1px solid rgba(243,242,238,.25);border-radius:999px;background:rgba(26,27,29,.4);backdrop-filter:blur(4px)}
+.card .quote-link{position:absolute;inset:0;z-index:2}
+.card .quote-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(min-width:700px){.bento{grid-template-columns:1fr 1fr}.card.tall{grid-row:span 2}.card.wide{grid-column:span 2}}
+@media(min-width:1040px){
+  .bento{grid-template-columns:1.15fr 1fr 1fr;grid-auto-rows:340px}
+  .card{min-height:0}
+  .card.tall{grid-row:span 2}
+  .card.wide{grid-column:auto}
+  .card .reveal-txt{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+  .card .reveal-txt > div{overflow:hidden}
+  .card:hover .reveal-txt,.card:focus-within .reveal-txt,.card.tall .reveal-txt{grid-template-rows:1fr}
+}

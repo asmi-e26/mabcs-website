@@ -1,0 +1,11 @@
+.h{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.005em;line-height:.92;font-weight:800;text-wrap:balance}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-weight:600;letter-spacing:.24em;text-transform:uppercase;font-size:13px;color:var(--green)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:"Barlow Condensed";font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:16px;padding:16px 28px;border-radius:999px;transition:transform .2s,background .2s,color .2s,border-color .2s;cursor:pointer;border:0}
+.btn-primary{background:var(--orange);color:var(--ink)}
+.btn-primary:hover{transform:translateY(-2px);background:var(--paper)}
+.btn-ghost{border:1px solid rgba(243,242,238,.35);color:var(--paper);background:transparent}
+.btn-ghost:hover{border-color:var(--paper);background:rgba(243,242,238,.06)}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}

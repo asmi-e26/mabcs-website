@@ -1,0 +1,6 @@
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--ink)}
+.ticker-track{display:flex;width:max-content;padding:20px 0;animation:marquee 36s linear infinite}
+.ticker-track span{font-family:"Barlow Condensed";font-weight:700;font-size:24px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:40px;padding-right:40px;white-space:nowrap}
+.ticker-track span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--paper)}
+.ticker-track span::after{content:"";width:20px;height:11px;border:2px solid var(--orange);border-bottom:0;border-radius:20px 20px 0 0}
+@keyframes marquee{to{transform:translateX(-50%)}}

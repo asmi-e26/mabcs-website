@@ -1,0 +1,10 @@
+footer{padding:72px 0 32px}
+.foot{display:grid;gap:40px}
+.foot img{height:64px;width:auto;border-radius:4px}
+.foot p{color:var(--muted);font-size:15px;max-width:40ch;margin-top:16px}
+.foot h4{font-family:"Barlow Condensed";text-transform:uppercase;letter-spacing:.16em;font-size:14px;color:var(--green);margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:8px;color:var(--muted);font-size:15px}
+.foot ul a:hover{color:var(--orange)}
+.big{font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;font-size:clamp(80px,22vw,320px);line-height:.8;letter-spacing:-.01em;color:transparent;-webkit-text-stroke:1px rgba(243,242,238,.18);margin-top:56px;text-align:center;user-select:none}
+.legal{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}
+@media(min-width:800px){.foot{grid-template-columns:1.4fr 1fr 1fr}}
