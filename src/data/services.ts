@@ -2,108 +2,116 @@ import { images } from "./images";
 
 export type Service = {
   slug: string;
-  /** Value sent with the quote form and shown in headings */
-  name: string;
-  image: string;
-  /** Hero side-panel */
+  href: string;
+  name: string;          // full name (form value, page eyebrow)
+  cardTitle: string;     // short title (cards, menu, footer, ticker)
   heroLabel: string;
   heroSub: string;
-  /** Quote form tile label */
-  pickLabel: string;
-  /** Bento card */
+  pickLabel: string;     // quote form tile
+  image: string;
   cardNum: string;
   cardAlt: string;
   cardDesc: string;
   cardTags: string[];
   cardImgPosition?: string;
-  cardClass?: "tall" | "wide";
 };
+
+const s = (slug: string) => `/${slug}/`;
 
 export const services: Service[] = [
   {
-    slug: "water-tank-cleaning",
+    slug: "water-tank-cleaning-dubai",
+    href: s("water-tank-cleaning-dubai"),
     name: "Water Tank Cleaning",
-    image: images.water,
+    cardTitle: "Water Tank Cleaning",
     heroLabel: "Water Tank Cleaning",
-    heroSub: "Disinfection & sludge removal",
+    heroSub: "Cleaning and disinfection",
     pickLabel: "Water Tank",
+    image: images.water,
     cardNum: "01 / Water",
     cardAlt: "Crew servicing the outlet of a corrugated steel water tank",
     cardDesc:
-      "Draining, sludge removal, pressure washing and full disinfection of rooftop and underground tanks.",
-    cardTags: ["Disinfection", "Sludge removal"],
+      "Professional cleaning and disinfection of water storage tanks to support water hygiene and regulatory compliance.",
+    cardTags: ["Disinfection", "Sludge removal", "GRP and concrete tanks"],
     cardImgPosition: "center 30%",
   },
   {
-    slug: "facade-cleaning",
-    name: "Facade Cleaning",
+    slug: "facade-cleaning-dubai",
+    href: s("facade-cleaning-dubai"),
+    name: "Façade & Glass Cleaning",
+    cardTitle: "Façade & Glass Cleaning",
+    heroLabel: "Façade & Glass",
+    heroSub: "High-rise exterior cleaning",
+    pickLabel: "Façade & Glass",
     image: images.facade,
-    heroLabel: "Facade Cleaning",
-    heroSub: "Glass, stone & cladding",
-    pickLabel: "Facade Cleaning",
-    cardNum: "02 / Facade",
-    cardAlt: "Rope access technician cleaning a granite facade",
+    cardNum: "02 / Façade",
+    cardAlt: "Rope access technician cleaning a granite façade",
     cardDesc:
-      "Glass, cladding and stone facades cleaned by rope access and gondola teams — removing dust, sand and salt so your building shines on the skyline.",
-    cardTags: ["Rope access", "Gondola / BMU", "High-rise"],
-    cardClass: "tall",
+      "Specialised external building and window cleaning for commercial properties and high-rise structures.",
+    cardTags: ["High-rise glass", "Rope access", "Cradle and BMU"],
   },
   {
-    slug: "painting",
-    name: "Painting",
+    slug: "rope-access-services-dubai",
+    href: s("rope-access-services-dubai"),
+    name: "Rope Access & Technical Maintenance",
+    cardTitle: "Rope Access & Maintenance",
+    heroLabel: "Rope Access",
+    heroSub: "Sealing, glass and repairs",
+    pickLabel: "Rope Access",
+    image: images.maintenance,
+    cardNum: "03 / Rope Access",
+    cardAlt: "Technician on a boom lift maintaining a building façade",
+    cardDesc:
+      "Efficient access solutions for challenging maintenance, sealing, glass replacement and exterior repair works.",
+    cardTags: ["Silicone sealing", "Glass replacement", "Bird proofing"],
+  },
+  {
+    slug: "painting-contractors-dubai",
+    href: s("painting-contractors-dubai"),
+    name: "Painting & Civil Maintenance",
+    cardTitle: "Painting & Civil Maintenance",
+    heroLabel: "Painting & Civil",
+    heroSub: "Interior and exterior finishes",
+    pickLabel: "Painting & Civil",
     image: images.painting,
-    heroLabel: "Painting",
-    heroSub: "Interior & exterior finishes",
-    pickLabel: "Painting",
-    cardNum: "03 / Paint",
+    cardNum: "04 / Painting",
     cardAlt: "Paint rollers applying green, red, orange and blue stripes to a wall",
     cardDesc:
-      "Interior and exterior painting with proper surface prep and coatings built for UAE sun and humidity.",
-    cardTags: ["Exterior", "Interiors"],
+      "Interior and exterior painting, plaster repairs and surface restoration for different property types.",
+    cardTags: ["Interior", "Exterior", "Plaster works"],
   },
   {
-    slug: "facade-technical-maintenance",
-    name: "Facade Technical Maintenance",
-    image: images.maintenance,
-    heroLabel: "Facade Maintenance",
-    heroSub: "Sealants, glazing & repairs",
-    pickLabel: "Facade Maintenance",
-    cardNum: "04 / Technical",
-    cardAlt: "Technician on a boom lift maintaining a building facade",
+    slug: "pipeline-disinfection-duct-cleaning",
+    href: s("pipeline-disinfection-duct-cleaning"),
+    name: "Pipeline Disinfection & Duct Cleaning",
+    cardTitle: "Pipeline & Duct Cleaning",
+    heroLabel: "Pipeline & Duct",
+    heroSub: "Water, AC and kitchen systems",
+    pickLabel: "Pipeline & Duct",
+    image: images.pipeline,
+    cardNum: "05 / Pipeline",
+    cardAlt: "Technician inspecting an air conditioning duct",
     cardDesc:
-      "Sealant replacement, panel repairs, glazing fixes and inspections that stop leaks before they start.",
-    cardTags: ["Sealants", "Glazing"],
+      "Water pipeline disinfection, AC duct cleaning and kitchen ventilation cleaning solutions.",
+    cardTags: ["Pipeline disinfection", "AC ducts", "Kitchen exhaust"],
   },
   {
-    slug: "offshore-cleaning",
-    name: "Offshore Cleaning",
+    slug: "industrial-offshore-cleaning",
+    href: s("industrial-offshore-cleaning"),
+    name: "Industrial & Offshore Cleaning",
+    cardTitle: "Industrial & Offshore Cleaning",
+    heroLabel: "Industrial & Offshore",
+    heroSub: "Warehouses, vessels, platforms",
+    pickLabel: "Industrial & Offshore",
     image: images.offshore,
-    heroLabel: "Offshore Cleaning",
-    heroSub: "Rigs, vessels & platforms",
-    pickLabel: "Offshore",
-    cardNum: "05 / Offshore",
+    cardNum: "06 / Industrial",
     cardAlt: "Offshore crane barge beside a rig at sunset",
     cardDesc:
-      "Industrial cleaning for platforms, vessels and marine structures — deck washing and degreasing.",
-    cardTags: ["Platforms", "Vessels"],
-    cardClass: "wide",
+      "Specialised cleaning services for warehouses, industrial facilities, marine vessels and offshore assets.",
+    cardTags: ["Warehouses", "Marine vessels", "Offshore"],
   },
 ];
 
-/** The bento grid shows services in a different order than the list above. */
-export const serviceCardOrder = [
-  "facade-cleaning",
-  "water-tank-cleaning",
-  "painting",
-  "facade-technical-maintenance",
-  "offshore-cleaning",
-];
-
-export const servicesInCardOrder = serviceCardOrder.map(
-  (slug) => services.find((s) => s.slug === slug)!,
-);
-
-/** Extra option in the quote form */
 export const multipleService = {
   name: "Multiple services",
   pickLabel: "Multiple / Not sure",

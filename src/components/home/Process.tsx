@@ -9,13 +9,13 @@ export default function Process() {
           How it works
         </Reveal>
         <Reveal as="h2" variant="fade" className="h">
-          Clear process. No surprises.
+          A Professional Approach to Every Project
         </Reveal>
         <Reveal variant="stagger" className="steps">
           {processSteps.map((step, i) => (
-            <div className="step" key={step.title}>
+            <div className="steps cols-5" key={step.title}>
               <div className="k">{i + 1}</div>
-              <h3>{step.title}</h3>
+              <h3>{step.title.replace(/^\d+\.?\s*/, "")}</h3>
               <p>{step.text}</p>
             </div>
           ))}

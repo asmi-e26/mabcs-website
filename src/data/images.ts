@@ -1,15 +1,35 @@
 const BLOB = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com";
 
 export const images = {
+  // Still hosted remotely. Move into /public/img when you have the files.
   logo: `${BLOB}/logox-pvHWhPu3nZS85N8sCHExxhsHibiUu1.png`,
-  hero: `${BLOB}/Homepage-4n0LFBbMokQKRBWKRBnzlDuTJ0PLbl.jpg`,
-  contact: `${BLOB}/Contact-gRsfJGtZEA7oKlF1gpA30H43dhs9El.jpg`,
-  multiple: `${BLOB}/Multple-G5qtCXwHLCgxAZceW1PfR9IYfIZfeN.png`,
-  /** Local file: place it at /public/img/facade.png */
-  about: "/img/facade.png",
-  water: `${BLOB}/Water%20Tank%20cleaning-3OcrbK4xq4Od4NhExSo2VLtKpT8CwY.png`,
-  facade: `${BLOB}/Facade%20Cleaning-cs0WQ7ZT3Bc2yZAuTvZm6T1kIa24Pz.png`,
-  painting: `${BLOB}/Painting-JL5Vu0vg6JLMY4vr2fZkXpJal9w19j.jpg`,
-  maintenance: `${BLOB}/Facade%20Technical%20maintenace-At4XYiwn52uI9LeL6VSZqSVkB0eXQX.png`,
-  offshore: `${BLOB}/Offshore%20cleaning-0QNuQDEEp5fWEKfyqincMsmpdMW21K.png`,
+  hero: "/img/facade.png",
+
+  // About and contact
+  about: "/img/about/home-about.png",
+  aboutHero: "/img/about/about-hero.jpg",
+  contact: "/img/contact/contact-section.jpg",
+  contactHero: "/img/contact/contact-hero.jpg",
+
+  // Projects
+  projectsHero: "/img/project/project-hero.jpg",
+
+  // Service cards, header panel and quote form
+  water: "/img/services/water-tank-card.png",
+  facade: "/img/services/facade-card.png",
+  maintenance: "/img/services/rope-access-card.png",
+  painting: "/img/services/painting-card.jpg",
+  pipeline: "/img/services/pipeline-duct.jpg",
+  offshore: "/img/services/offshore-card.png",
+  multiple: "/img/services/multiple-services.png",
+
+  // Service page heroes
+  heroes: {
+    water: "/img/services/water-tank-cleaning-dubai-hero.jpg",
+    facade: "/img/services/facade-cleaning-dubai-hero.jpg",
+    rope: "/img/services/rope-access-services-dubai-hero.jpg",
+    painting: "/img/services/painting-contractors-dubai-hero.jpg",
+    pipeline: "/img/services/pipeline-disinfection-duct-cleaning-hero.jpg",
+    industrial: "/img/services/industrial-offshore-cleaning-hero.jpg",
+  },
 } as const;

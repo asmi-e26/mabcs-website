@@ -17,4 +17,6 @@
 @import "../styles/process.css" layer(components);
 @import "../styles/contact.css" layer(components);
 @import "../styles/footer.css" layer(components);
+@import "../styles/pages.css" layer(components);
 @import "../styles/motion.css" layer(components);
+@import "../styles/ultrawide.css" layer(components);

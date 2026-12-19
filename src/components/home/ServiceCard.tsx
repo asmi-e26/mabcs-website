@@ -1,12 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { Service } from "@/data/services";
-import { ArrowRight } from "@/components/ui/Icons";
-import { cn } from "@/lib/cn";
-import ServiceQuoteLink from "./ServiceQuoteLink";
 
 export default function ServiceCard({ service }: { service: Service }) {
   return (
-    <article className={cn("card", service.cardClass)}>
+    <article className="card">
       <img
         src={service.image}
         alt={service.cardAlt}
@@ -14,26 +13,22 @@ export default function ServiceCard({ service }: { service: Service }) {
       />
       <div className="card-top">
         <span className="num">{service.cardNum}</span>
-        <span className="card-go" aria-hidden="true">
-          <ArrowRight />
-        </span>
+        <span className="card-go" aria-hidden="true"><ArrowRight /></span>
       </div>
       <div className="card-body">
-        <h3 className="h">{service.name}</h3>
+        <h3 className="h">{service.cardTitle}</h3>
         <div className="reveal-txt">
           <div>
             <p>{service.cardDesc}</p>
             <div className="tags">
-              {service.cardTags.map((t) => (
-                <span className="tag" key={t}>
-                  {t}
-                </span>
-              ))}
+              {service.cardTags.map((t) => <span className="tag" key={t}>{t}</span>)}
             </div>
           </div>
         </div>
       </div>
-      <ServiceQuoteLink service={service.name} />
+      <Link className="quote-link" href={service.href}>
+        <span>Explore {service.name}</span>
+      </Link>
     </article>
   );
 }

@@ -2,6 +2,8 @@ export type QuoteRequest = {
   service: string;
   property: string;
   name: string;
+  company: string; 
+  consent: boolean;
   phone: string;
   email: string;
   area: string;

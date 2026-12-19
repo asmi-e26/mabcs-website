@@ -4,13 +4,13 @@ import Footer from "@/components/layout/Footer";
 import { QuoteProvider } from "@/context/QuoteContext";
 import { site } from "@/data/site";
 import "./globals.css";
+import FloatingActions from "@/components/layout/FloatingActions";
 
 export const metadata: Metadata = {
-  title: site.title,
+  title: { default: site.title, template: "%s | MABCS" },
   description: site.description,
   icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
 };
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -33,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main>{children}</main>
           <Footer />
+          <FloatingActions />
         </QuoteProvider>
       </body>
     </html>

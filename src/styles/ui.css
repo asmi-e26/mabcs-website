@@ -1,5 +1,5 @@
 .h{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.005em;line-height:.92;font-weight:800;text-wrap:balance}
-.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}.wrap{width:100%;padding-inline:var(--gutter)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-weight:600;letter-spacing:.24em;text-transform:uppercase;font-size:13px;color:var(--green)}
 .eyebrow::before{content:"";width:28px;height:2px;background:var(--green)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:"Barlow Condensed";font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:16px;padding:16px 28px;border-radius:999px;transition:transform .2s,background .2s,color .2s,border-color .2s;cursor:pointer;border:0}

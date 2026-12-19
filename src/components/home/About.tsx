@@ -1,12 +1,16 @@
 /* eslint-disable @next/next/no-img-element */
+import type { ReactNode } from "react";
+import { introParagraphs } from "@/data/home";
 import { images } from "@/data/images";
-import { pillars } from "@/data/home";
 import Reveal from "@/components/ui/Reveal";
-import { Building, Clock, Drop, Shield } from "@/components/ui/Icons";
 
-const pillarIcons = { shield: Shield, drop: Drop, clock: Clock, building: Building };
+type Props = { eyebrow?: string; heading?: ReactNode; paragraphs?: string[] };
 
-export default function About() {
+export default function About({
+  eyebrow = "Introduction",
+  heading = (<>Your Trusted Partner in <span>Building Care</span></>),
+  paragraphs = introParagraphs,
+}: Props) {
   return (
     <section id="about">
       <div className="wrap about">
@@ -18,32 +22,9 @@ export default function About() {
           <span className="chip">Based in Dubai</span>
         </Reveal>
         <Reveal variant="fade" className="about-copy">
-          <span className="eyebrow">Who we are</span>
-          <h2 className="h">
-            Built in Dubai. <span>Growing</span> with it.
-          </h2>
-          <p>
-            MABCS has continued to expand and diversify its services, establishing business
-            entities within Dubai and its surrounding areas. Whether it&apos;s a residential tower,
-            a commercial complex or an offshore installation, we bring one accountable team for
-            cleaning, coating and upkeep.
-          </p>
-          <Reveal variant="stagger" className="pillars">
-            {pillars.map((p) => {
-              const Icon = pillarIcons[p.icon];
-              return (
-                <div className="pillar" key={p.title}>
-                  <span className="ic">
-                    <Icon />
-                  </span>
-                  <div>
-                    <strong>{p.title}</strong>
-                    <small>{p.text}</small>
-                  </div>
-                </div>
-              );
-            })}
-          </Reveal>
+          <span className="eyebrow">{eyebrow}</span>
+          <h2 className="h">{heading}</h2>
+          {paragraphs.map((p) => <p key={p}>{p}</p>)}
         </Reveal>
       </div>
     </section>

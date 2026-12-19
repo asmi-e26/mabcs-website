@@ -8,6 +8,7 @@
   --faint:rgba(243,242,238,.4);
   --line:rgba(243,242,238,.12);
   --field:rgba(243,242,238,.05);
+  --gutter:clamp(20px,4vw,96px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:var(--ink)}

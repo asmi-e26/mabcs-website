@@ -19,6 +19,7 @@ import {
   User,
   Villa,
   WhatsApp,
+  Building
 } from "@/components/ui/Icons";
 
 const properties = [
@@ -47,6 +48,7 @@ const initialFields = {
   area: "",
   via: "Call",
   msg: "",
+  company: "",
 };
 
 type FieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "value"> & {
@@ -57,11 +59,12 @@ type FieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "valu
   onValue: (v: string) => void;
   prefix?: string;
   bad?: boolean;
+  wide?: boolean;
 };
 
-function Field({ id, label, icon, value, onValue, prefix, bad, ...input }: FieldProps) {
+function Field({ id, label, icon, value, onValue, prefix, bad, wide, ...input }: FieldProps) {
   return (
-    <div className={cn("fl", prefix && "has-pre", bad && "bad")}>
+    <div className={cn("fl", prefix && "has-pre", bad && "bad", wide && "full")}>
       {icon}
       {prefix && (
         <span className="pre" aria-hidden="true">
@@ -80,6 +83,7 @@ export default function QuoteForm() {
   const [bad, setBad] = useState({ name: false, phone: false, email: false });
   const [showError, setShowError] = useState(false);
   const [sending, setSending] = useState(false);
+  const [consent, setConsent] = useState(false);
   const [done, setDone] = useState<{ first: string; rows: [string, string][] } | null>(null);
   const doneRef = useRef<HTMLDivElement>(null);
 
@@ -109,7 +113,7 @@ export default function QuoteForm() {
       email: !f.email.trim() || !isValidEmail(f.email),
     };
     setBad(nextBad);
-    const ok = !!service && !nextBad.name && !nextBad.phone && !nextBad.email;
+    const ok = !!service && consent && !nextBad.name && !nextBad.phone && !nextBad.email;
     setShowError(!ok);
     if (!ok) return;
 
@@ -118,6 +122,7 @@ export default function QuoteForm() {
       service,
       property: f.property,
       name: f.name.trim(),
+      company: f.company.trim(), consent,
       phone: f.phone,
       email: f.email.trim(),
       area: f.area,
@@ -128,7 +133,7 @@ export default function QuoteForm() {
       first: f.name.trim().split(" ")[0],
       rows: [
         ["Service", service],
-        ["Property", f.property || "—"],
+        ["Property", f.property || "Not specified"],
         ["Contact via", f.via],
         ["Phone", "+971 " + f.phone],
       ],
@@ -139,6 +144,7 @@ export default function QuoteForm() {
   function reset() {
     setF(initialFields);
     setService("");
+    setConsent(false);
     setBad({ name: false, phone: false, email: false });
     setDone(null);
   }
@@ -220,6 +226,9 @@ export default function QuoteForm() {
               autoComplete="name"
               required
             />
+            <Field id="f-company" name="company" label="Company name"
+  icon={<Building className="lead-ic" />} value={f.company} onValue={set("company")}
+  autoComplete="organization" />
             <Field
               id="f-phone"
               name="phone"
@@ -250,9 +259,10 @@ export default function QuoteForm() {
             <Field
               id="f-area"
               name="area"
-              label="Area / location"
+              label="Property location"
               icon={<Pin className="lead-ic" />}
               value={f.area}
+              wide
               onValue={set("area")}
               autoComplete="address-level2"
             />
@@ -297,13 +307,16 @@ export default function QuoteForm() {
               value={f.msg}
               onChange={(e) => set("msg")(e.target.value)}
             ></textarea>
-            <label htmlFor="f-msg">Project details — building size, floors, timing…</label>
+            <label htmlFor="f-msg">Project requirements (building size, floors, timing)</label>
             <span className="count">{f.msg.length} / 500</span>
           </div>
         </div>
-
+<label className="consent">
+  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+  <span>I agree to be contacted regarding my enquiry.</span>
+</label>
         <p className="err" id="err" role="alert" style={showError ? { display: "block" } : undefined}>
-          Please choose a service and fill in your name, phone and email.
+          Please choose a service, fill in your name, phone and email, and tick the consent box.
         </p>
 
         <div className="submit-row">

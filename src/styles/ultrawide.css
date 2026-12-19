@@ -1,0 +1,10 @@
+/* Above 1800px: scale type and the about image so wide screens do not look empty */
+@media(min-width:1800px){
+  .hero h1{font-size:clamp(112px,6.2vw,210px)}
+  .page-hero h1{font-size:clamp(84px,4.7vw,150px)}
+  .about h2{font-size:clamp(84px,4.6vw,140px)}
+  .svc-head h2,.process h2,.sec-head h2,.cta-band h2{font-size:clamp(68px,3.8vw,120px)}
+  .hero p.lead,.page-hero-inner > p{font-size:clamp(19px,1.05vw,30px)}
+  .about-copy p,.prose p,.sec-head p,.cta-band p{font-size:clamp(18px,1vw,28px)}
+  .about-media .arch{aspect-ratio:1/1}
+}

@@ -7,7 +7,7 @@ export default function Ticker() {
     <div className="ticker" aria-hidden="true">
       <div className="ticker-track">
         {items.map((s, i) => (
-          <span key={`${s.slug}-${i}`}>{s.name}</span>
+          <span key={`${s.slug}-${i}`}>{s.cardTitle}</span>
         ))}
       </div>
     </div>

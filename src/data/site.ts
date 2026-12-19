@@ -1,23 +1,33 @@
 export const site = {
   name: "MABCS",
   legalName: "Mahboob Arif Building Cleaning Services L.L.C.",
-  title: "MABCS — Mahboob Arif Building Cleaning Services L.L.C. | Dubai",
+  title: "Building Cleaning Services Dubai | MABCS",
   description:
-    "Water tank cleaning, facade cleaning, painting, facade technical maintenance and offshore cleaning across Dubai and the UAE.",
+    "Specialised building cleaning, rope access and technical maintenance services in Dubai. Water tank cleaning, façade cleaning, painting, duct cleaning and industrial cleaning.",
   themeColor: "#1a1b1d",
   year: 2026,
+  developerCredit: "Designed & Developed by Braczero Tech", // confirm with client
 };
 
-/** Hash links use "/#id" so they keep working from future inner pages. */
 export const navLinks = [
-  { id: "about", label: "About", href: "/#about" },
-  { id: "services", label: "Services", href: "/#services" },
-  { id: "process", label: "Process", href: "/#process" },
-  { id: "contact", label: "Contact", href: "/#contact" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about-us/" },
+  { label: "Our Services", href: "/services/", dropdown: true },
+  { label: "Projects", href: "/projects/" },
+  { label: "Contact Us", href: "/contact-us/" },
 ];
 
-export const footerCompanyLinks = [
-  { label: "About us", href: "/#about" },
-  { label: "Our process", href: "/#process" },
-  { label: "Request a quote", href: "/#contact" },
+export const footerQuickLinks = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about-us/" },
+  { label: "Our Projects", href: "/projects/" },
+  { label: "Contact Us", href: "/contact-us/" },
 ];
+
+export const legalLinks = [
+  { label: "Privacy Policy", href: "/privacy-policy/" },
+  { label: "Terms of Use", href: "/terms/" },
+];
+
+/** Fill in only after the client confirms the real profiles */
+export const socials: { label: string; href: string }[] = [];
