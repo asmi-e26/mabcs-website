@@ -1,131 +1,318 @@
-import { ArrowRight, Check } from "lucide-react";
+/* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
+import {
+  ArrowRight,
+  ChevronRight,
+  CircleCheck,
+  ClipboardCheck,
+  Mail,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 import CtaBand from "@/components/ui/CtaBand";
 import FaqAccordion from "@/components/ui/FaqAccordion";
-import PageHero from "@/components/ui/PageHero";
 import QuoteLink from "@/components/ui/QuoteLink";
 import Reveal from "@/components/ui/Reveal";
-import { services } from "@/data/services";
+import { contact, whatsappLink } from "@/data/contact";
+import { services, type Service } from "@/data/services";
 import type { Block, ServicePageContent } from "@/data/types";
 import { cn } from "@/lib/cn";
+import SectionNav from "./SectionNav";
 
-function Head({ heading }: { heading: string }) {
+/* ---------- helpers ---------- */
+
+const typeLabel: Record<Block["type"], string> = {
+  text: "Details",
+  list: "Scope",
+  cards: "Services",
+  chips: "Coverage",
+  steps: "Process",
+  faq: "FAQ",
+};
+
+function labelFor(block: Block, i: number, page: ServicePageContent) {
   return (
-    <div className="sec-head">
-      <h2 className="h">{heading}</h2>
-    </div>
+    block.navLabel ??
+    page.anchors?.find((a) => a.id === block.id)?.label ??
+    (block.type === "text" && i === 0 ? "Overview" : typeLabel[block.type])
   );
 }
 
-function BlockView({ block, service }: { block: Block; service: string }) {
+function Head({ label, heading }: { label: string; heading: string }) {
+  return (
+    <Reveal variant="fade" className="sp-head">
+      <span className="eyebrow">{label}</span>
+      <h2 className="h">{heading}</h2>
+    </Reveal>
+  );
+}
+
+/* ---------- block renderer ---------- */
+
+function BlockView({ block, label, service }: { block: Block; label: string; service: string }) {
   switch (block.type) {
-    case "text":
+    case "text": {
+      const [lead, ...rest] = block.paragraphs;
       return (
         <>
-          <Head heading={block.heading} />
-          <div className="prose">
-            {block.paragraphs.map((p) => <p key={p}>{p}</p>)}
-            {block.scope && <p><strong>Scope of services:</strong> {block.scope}</p>}
-          </div>
+          <Head label={label} heading={block.heading} />
+          <Reveal variant="fade" className="sp-prose">
+            <p className="sp-lead">{lead}</p>
+            {rest.length > 0 && (
+              <div className="sp-prose-rest">
+                {rest.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            )}
+          </Reveal>
+          {block.scope && (
+            <Reveal variant="fade" className="sp-scope">
+              <span className="sp-scope-ic">
+                <ClipboardCheck />
+              </span>
+              <div>
+                <strong>Scope of services</strong>
+                <p>{block.scope}</p>
+              </div>
+            </Reveal>
+          )}
           {block.cta && (
-            <div className="cta-actions">
-              <QuoteLink service={service}>{block.cta}<ArrowRight /></QuoteLink>
-            </div>
+            <Reveal variant="fade" className="sp-cta">
+              <QuoteLink service={service}>
+                {block.cta}
+                <ArrowRight />
+              </QuoteLink>
+            </Reveal>
           )}
         </>
       );
+    }
+
     case "list":
       return (
         <>
-          <Head heading={block.heading} />
-          <ul className="checklist">
+          <Head label={label} heading={block.heading} />
+          <Reveal as="ul" variant="stagger" className="sp-features">
             {block.items.map((item) => (
-              <li key={item}><Check />{item}</li>
+              <li className="sp-feature" key={item}>
+                <CircleCheck />
+                <span>{item}</span>
+              </li>
             ))}
-          </ul>
+          </Reveal>
         </>
       );
+
     case "cards":
       return (
         <>
-          <Head heading={block.heading} />
-          <div className={cn("info-grid", block.columns === 3 && "cols-3")}>
-            {block.items.map((c) => (
-              <div className="info-card" key={c.title}>
+          <Head label={label} heading={block.heading} />
+          <Reveal
+            variant="stagger"
+            className={cn("sp-cards", block.columns === 3 && "sp-cards--3")}
+          >
+            {block.items.map((c, i) => (
+              <div className="sp-card" key={c.title}>
+                <span className="sp-card-n">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{c.title}</h3>
                 <p>{c.text}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </>
       );
+
     case "chips":
       return (
         <>
-          <Head heading={block.heading} />
-          <ul className="chip-list">
-            {block.items.map((item) => <li key={item}>{item}</li>)}
-          </ul>
+          <Head label={label} heading={block.heading} />
+          <Reveal as="ul" variant="stagger" className="sp-tiles">
+            {block.items.map((item) => (
+              <li className="sp-tile" key={item}>
+                <CircleCheck />
+                {item}
+              </li>
+            ))}
+          </Reveal>
         </>
       );
+
     case "steps":
       return (
         <>
-          <Head heading={block.heading} />
-          <div className={cn("steps", block.items.length % 3 === 0 && "cols-3")}>
+          <Head label={label} heading={block.heading} />
+          <Reveal
+            as="ol"
+            variant="stagger"
+            className={cn("sp-steps", block.items.length % 3 === 0 && "sp-steps--3")}
+          >
             {block.items.map((step, i) => (
-              <div className="step" key={step.title}>
-                <div className="k">{i + 1}</div>
+              <li className="sp-step" key={step.title}>
+                <span className="sp-step-k">{i + 1}</span>
                 <h3>{step.title}</h3>
                 {step.text && <p>{step.text}</p>}
-              </div>
+              </li>
             ))}
-          </div>
+          </Reveal>
         </>
       );
+
     case "faq":
       return (
         <>
-          <Head heading={block.heading ?? "Frequently Asked Questions"} />
-          <FaqAccordion items={block.items} />
+          <Head label={label} heading={block.heading ?? "Frequently Asked Questions"} />
+          <Reveal variant="fade">
+            <FaqAccordion items={block.items} />
+          </Reveal>
         </>
       );
   }
 }
 
-export default function ServicePage({ page }: { page: ServicePageContent }) {
-  const service = services.find((s) => s.slug === page.slug)!;
+/* ---------- sticky sidebar ---------- */
+
+function Aside({ service }: { service: Service }) {
+  const phones = [contact.phones[0], contact.phones[contact.phones.length - 1]];
   return (
-    <>
-      <PageHero
-        eyebrow={service.name}
-        title={page.hero.h1}
-        text={page.hero.text}
-        image={page.hero.image}
-        imageAlt={page.hero.imageAlt}
-      >
-        <QuoteLink service={service.name}>
-          {page.hero.cta}
+    <aside className="sp-aside" aria-label="Request a quotation">
+      <div className="sp-quote">
+        <span className="eyebrow">Free quotation</span>
+        <h3 className="h">{service.cardTitle}</h3>
+        <p>
+          Tell us about your property. Our team will review your requirements and arrange a site
+          assessment where necessary.
+        </p>
+        <QuoteLink service={service.name} className="btn btn-primary sp-block">
+          Request a Quote
           <ArrowRight />
         </QuoteLink>
-      </PageHero>
+        <a
+          className="btn btn-ghost sp-block"
+          href={whatsappLink}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <MessageCircle />
+          WhatsApp Us
+        </a>
+      </div>
 
-      {page.anchors && (
-        <nav className="wrap anchor-nav" aria-label="On this page">
-          {page.anchors.map((a) => (
-            <a key={a.id} href={`#${a.id}`}>{a.label}</a>
-          ))}
-        </nav>
-      )}
+      <div className="sp-contact">
+        <h4>Prefer to talk?</h4>
+        {phones.map((p) => (
+          <a className="sp-contact-row" key={p.tel} href={`tel:${p.tel}`}>
+            <span className="sp-contact-ic">
+              <Phone />
+            </span>
+            <span>
+              <small>{p.label}</small>
+              <strong>{p.display}</strong>
+            </span>
+          </a>
+        ))}
+        <a className="sp-contact-row" href={`mailto:${contact.emails[0]}`}>
+          <span className="sp-contact-ic">
+            <Mail />
+          </span>
+          <span>
+            <small>Email</small>
+            <strong>{contact.emails[0]}</strong>
+          </span>
+        </a>
+      </div>
+    </aside>
+  );
+}
 
-      {page.blocks.map((block, i) => (
-        <section key={i} id={block.id} className={cn(i % 2 === 1 && "sec-alt")}>
-          <div className="wrap">
-            <Reveal variant="fade">
-              <BlockView block={block} service={service.name} />
-            </Reveal>
+/* ---------- page ---------- */
+
+export default function ServicePage({ page }: { page: ServicePageContent }) {
+  const service = services.find((s) => s.slug === page.slug)!;
+  const sections = page.blocks.map((block, i) => ({
+    block,
+    id: block.id ?? `sp-${i}`,
+    label: labelFor(block, i, page),
+  }));
+  const related = services.filter((s) => s.slug !== page.slug);
+
+  return (
+    <>
+      {/* hero */}
+      <section className="sp-hero" aria-labelledby="sp-title">
+        <div className="sp-hero-bg">
+          <img src={page.hero.image} alt={page.hero.imageAlt} />
+        </div>
+        <div className="wrap sp-hero-inner">
+          <nav className="sp-crumbs reveal" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <ChevronRight />
+            <Link href="/services/">Services</Link>
+            <ChevronRight />
+            <span aria-current="page">{service.cardTitle}</span>
+          </nav>
+          <span className="eyebrow reveal d1">{service.name}</span>
+          <h1 id="sp-title" className="h reveal d1">
+            {page.hero.h1}
+          </h1>
+          <p className="reveal d2">{page.hero.text}</p>
+          <div className="sp-actions reveal d3">
+            <QuoteLink service={service.name}>
+              {page.hero.cta}
+              <ArrowRight />
+            </QuoteLink>
+            <a className="btn btn-ghost" href={`tel:${contact.phones[0].tel}`}>
+              <Phone />
+              Call Our Team
+            </a>
           </div>
-        </section>
-      ))}
+          <ul className="sp-chips reveal d4" aria-label="Key services">
+            {service.cardTags.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* sticky section tabs */}
+      <SectionNav items={sections.map(({ id, label }) => ({ id, label }))} />
+
+      {/* content + sticky sidebar */}
+      <div className="wrap sp-layout">
+        <div className="sp-main">
+          {sections.map(({ block, id, label }) => (
+            <section key={id} id={id} className="sp-sec" aria-label={label}>
+              <BlockView block={block} label={label} service={service.name} />
+            </section>
+          ))}
+        </div>
+        <Aside service={service} />
+      </div>
+
+      {/* other services */}
+      <section className="sp-related" aria-labelledby="sp-related-title">
+        <div className="wrap">
+          <Reveal variant="fade" className="sp-head">
+            <span className="eyebrow">More from MABCS</span>
+            <h2 id="sp-related-title" className="h">
+              Explore Our Other Services
+            </h2>
+          </Reveal>
+          <Reveal variant="stagger" className="sp-related-grid">
+            {related.map((s) => (
+              <Link key={s.slug} href={s.href} className="sp-rel">
+                <img src={s.image} alt="" loading="lazy" />
+                <div className="sp-rel-body">
+                  <strong>{s.cardTitle}</strong>
+                  <span className="sp-rel-go">
+                    <ArrowRight />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </Reveal>
+        </div>
+      </section>
 
       <CtaBand
         heading={page.cta.heading}

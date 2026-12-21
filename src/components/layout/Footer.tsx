@@ -1,10 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { contact } from "@/data/contact";
 import { images } from "@/data/images";
 import { services } from "@/data/services";
 import { footerQuickLinks, legalLinks, site, socials } from "@/data/site";
+import BackToTop from "./BackToTop";
 
 export default function Footer() {
   const [sales, , office] = contact.phones;
@@ -66,7 +67,7 @@ export default function Footer() {
             ))}
           </span>
           <span>{site.developerCredit}</span>
-          <a href="#top" className="to-top"><ArrowUp />Back to top</a>
+          <BackToTop />
         </div>
       </div>
     </footer>

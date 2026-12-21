@@ -19,7 +19,9 @@ header.solid{background:rgba(26,27,29,.9);backdrop-filter:blur(12px);border-colo
 .links .has-dd > a{display:inline-flex;align-items:center;gap:6px}
 .links .has-dd > a svg{width:14px;height:14px}
 .dd{position:absolute;top:calc(100% + 12px);left:0;min-width:340px;padding:8px;border:1px solid var(--line);border-radius:20px;background:rgba(26,27,29,.97);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}
-.has-dd:hover .dd,.has-dd:focus-within .dd{opacity:1;visibility:visible;transform:none}
+.has-dd.open .dd{opacity:1;visibility:visible;transform:none}
+.links .has-dd > a svg{transition:transform .25s}
+.has-dd.open > a svg{transform:rotate(180deg)}
 .links .dd a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;font-size:15px;letter-spacing:.08em}
 .links .dd a:hover{background:rgba(243,242,238,.08)}
 .links .dd .dd-all{margin-top:4px;border-top:1px solid var(--line);border-radius:0 0 12px 12px;color:var(--orange)}

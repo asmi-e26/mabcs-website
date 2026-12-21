@@ -13,3 +13,10 @@ footer{padding:72px 0 32px}
 .legal-links{display:flex;gap:16px}
 .to-top{display:inline-flex;align-items:center;gap:6px}
 .to-top svg{width:14px;height:14px}
+
+
+/* back to top button */
+.to-top{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;transition:color .2s}
+.to-top svg{width:14px;height:14px;transition:transform .25s}
+.to-top:hover{color:var(--orange)}
+.to-top:hover svg{transform:translateY(-2px)}

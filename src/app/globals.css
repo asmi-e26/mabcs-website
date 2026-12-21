@@ -20,5 +20,8 @@
 @import "../styles/pages.css" layer(components);
 @import "../styles/motion.css" layer(components);
 @import "../styles/ultrawide.css" layer(components);
+@import "../styles/process-timeline.css" layer(components);
+@import "../styles/service-page.css" layer(components);
+@import "../styles/faq.css" layer(components);
 
 @import "../styles/contact2.css" layer(components);

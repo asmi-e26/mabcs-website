@@ -20,7 +20,7 @@ export const images = {
   maintenance: "/img/services/rope-access-card.png",
   painting: "/img/services/painting-card.jpg",
   pipeline: "/img/services/pipeline-duct.jpg",
-  offshore: "/img/services/offshore-card.png",
+  offshore: "/img/services/offshore-card.jpg",
   multiple: "/img/services/multiple-services.png",
 
   // Service page heroes
