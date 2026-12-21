@@ -73,7 +73,18 @@ function BlockView({ block, label, service }: { block: Block; label: string; ser
               </span>
               <div>
                 <strong>Scope of services</strong>
-                <p>{block.scope}</p>
+                {Array.isArray(block.scope) ? (
+                  <ul className="sp-scope-list">
+                    {block.scope.map((item) => (
+                      <li key={item}>
+                        <CircleCheck />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>{block.scope}</p>
+                )}
               </div>
             </Reveal>
           )}

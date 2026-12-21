@@ -56,6 +56,10 @@
 .sp-scope-ic svg{width:22px;height:22px}
 .sp-scope strong{font-family:"Barlow Condensed";text-transform:uppercase;letter-spacing:.06em;font-size:18px}
 .sp-scope p{margin-top:6px;color:var(--muted);font-size:15px}
+.sp-scope > div{flex:1;min-width:0}
+.sp-scope-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 24px;margin-top:12px}
+.sp-scope-list li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:15px}
+.sp-scope-list svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--green)}
 .sp-cta{margin-top:22px}
 
 /* ---------- list block ---------- */

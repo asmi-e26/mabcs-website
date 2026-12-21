@@ -2,7 +2,7 @@ export type BlockBase = { id?: string; navLabel?: string };
 
 export type Block = BlockBase &
   (
-    | { type: "text"; heading: string; paragraphs: string[]; scope?: string; cta?: string }
+    | { type: "text"; heading: string; paragraphs: string[]; scope?: string | string[]; cta?: string }
     | { type: "list"; heading: string; items: string[] }
     | { type: "cards"; heading: string; items: { title: string; text: string }[]; columns?: 2 | 3 }
     | { type: "chips"; heading: string; items: string[] }
